@@ -1,0 +1,102 @@
+{
+  "name": "git-branch-differ",
+  "displayName": "Git Branch Differ",
+  "description": "Instantly visualize file changes between branches with smart diff views. Perfect for code reviews and tracking uncommitted work.",
+  "publisher": "juanlb",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/juanlb/git-branch-differ.git"
+  },
+  "author": {
+    "name": "juanlb",
+    "email": "juanlb@gmail.com"
+  },
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.98.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "diff",
+    "branch",
+    "changes",
+    "compare",
+    "uncommitted",
+    "modified",
+    "staging"
+  ],
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitChanges",
+          "title": "Git Changes",
+          "icon": "resources/git.svg"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "gitChangedFilesView",
+          "name": "Changed Files"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gitChangedFiles.refresh",
+        "title": "Refresh Changed Files"
+      },
+      {
+        "command": "gitChangedFiles.selectBranch",
+        "title": "Select Comparison Branch",
+        "icon": "$(git-branch)"
+      },
+      {
+        "command": "gitChangedFiles.openDiff",
+        "title": "Open File Diff",
+        "when": "false"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "gitChangedFiles.selectBranch",
+          "when": "view == gitChangedFilesView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.98.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "@typescript-eslint/eslint-plugin": "^8.25.0",
+    "@typescript-eslint/parser": "^8.25.0",
+    "eslint": "^9.21.0",
+    "typescript": "^5.7.3",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1"
+  }
+}

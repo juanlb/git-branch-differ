@@ -1,0 +1,29 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="128" height="128" rx="16" fill="#1e1e1e"/>
+
+  <!-- Main branch line -->
+  <path d="M32 32 L32 96" stroke="#0078d4" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Branch divergence -->
+  <path d="M32 48 L64 64 L64 96" stroke="#16c60c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Commit nodes on main branch -->
+  <circle cx="32" cy="32" r="6" fill="#0078d4"/>
+  <circle cx="32" cy="48" r="6" fill="#0078d4"/>
+  <circle cx="32" cy="96" r="6" fill="#0078d4"/>
+
+  <!-- Commit nodes on feature branch -->
+  <circle cx="64" cy="64" r="6" fill="#16c60c"/>
+  <circle cx="64" cy="80" r="6" fill="#16c60c"/>
+  <circle cx="64" cy="96" r="6" fill="#16c60c"/>
+
+  <!-- Diff indicator arrows -->
+  <path d="M76 48 L92 48 M88 44 L92 48 L88 52" stroke="#f9826c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 48 L108 48 M104 44 L108 48 L104 52" stroke="#f9826c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Modified file indicators -->
+  <rect x="84" y="64" width="32" height="4" rx="2" fill="#ffd33d"/>
+  <rect x="84" y="72" width="24" height="4" rx="2" fill="#f9826c"/>
+  <rect x="84" y="80" width="28" height="4" rx="2" fill="#16c60c"/>
+</svg>
